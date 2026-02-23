@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIREX BEATS | Premium Type Beats</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Orbitron',sans-serif;
+    background:#07070d;
+    color:white;
+    scroll-behavior:smooth;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:radial-gradient(circle at center,#1a0033,#07070d 70%);
+}
+
+.hero h1{
+    font-size:60px;
+    color:#b026ff;
+    text-shadow:0 0 30px #b026ff;
+}
+
+.hero p{
+    margin-top:20px;
+    opacity:0.8;
+}
+
+.hero button{
+    margin-top:40px;
+    padding:15px 50px;
+    border:none;
+    border-radius:40px;
+    background:#b026ff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 0 20px #b026ff;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+}
+
+/* STATS */
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    padding:60px 20px;
+    background:#0e0e18;
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat h2{
+    color:#b026ff;
+    font-size:30px;
+}
+
+/* BEATS */
+.container{
+    width:90%;
+    max-width:900px;
+    margin:auto;
+    padding-bottom:150px;
+}
+
+.beat-card{
+    background:#12121c;
+    margin:50px 0;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 0 20px rgba(176,38,255,0.3);
+    transition:0.4s;
+    position:relative;
+}
+
+.beat-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 40px rgba(176,38,255,0.6);
+}
+
+.sold{
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:red;
+    padding:8px 15px;
+    border-radius:10px;
+}
+
+audio{
+    width:100%;
+    margin:20px 0;
+}
+
+.wave{
+    width:100%;
+    opacity:0.7;
+    margin-bottom:20px;
+}
+
+/* LICENSES */
+.licenses{
+    display:flex;
+    gap:15px;
+}
+
+.license{
+    flex:1;
+    background:#1a1a2a;
+    padding:15px;
+    border-radius:15px;
+    text-align:center;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:0.3s;
+}
+
+.license:hover{
+    transform:scale(1.05);
+}
+
+.selected{
+    border:2px solid #b026ff;
+    box-shadow:0 0 20px #b026ff;
+}
+
+.price{
+    margin-top:5px;
+    color:#b026ff;
+}
+
+.add-btn{
+    text-align:center;
+    margin-top:30px;
+}
+
+.add-btn button{
+    padding:12px 50px;
+    border:none;
+    border-radius:40px;
+    background:#b026ff;
+    color:white;
+    cursor:pointer;
+}
+
+/* FLOAT CART CENTER */
+.cart{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#111;
+    padding:20px 50px;
+    border-radius:50px;
+    display:flex;
+    gap:40px;
+    align-items:center;
+    box-shadow:0 0 40px rgba(176,38,255,0.8);
+    animation:pulse 2s infinite;
+}
+
+.cart button{
+    padding:10px 25px;
+    border:none;
+    border-radius:30px;
+    background:#b026ff;
+    color:white;
+    cursor:pointer;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 20px #b026ff;}
+    50%{box-shadow:0 0 50px #b026ff;}
+    100%{box-shadow:0 0 20px #b026ff;}
+}
+
+/* POPUP */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-content{
+    background:#1a1a2a;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    max-width:400px;
+}
+
+.popup button{
+    margin-top:20px;
+    padding:10px 20px;
+}
+
+footer{
+    text-align:center;
+    padding:50px;
+    background:#0e0e18;
+}
+
+</style>
+</head>
+<body>
+
+<section class="hero">
+    <h1>MIREX BEATS</h1>
+    <p>Industry Ready • Premium Quality • Instant Delivery</p>
+    <button onclick="scrollToBeats()">BEATS'E GİT</button>
+</section>
+
+<section class="stats">
+    <div class="stat"><h2>200+</h2><p>Satış</p></div>
+    <div class="stat"><h2>50+</h2><p>Artist</p></div>
+    <div class="stat"><h2>1M+</h2><p>Stream</p></div>
+</section>
+
+<div class="container" id="beats"></div>
+
+<div class="cart">
+    <div id="cartInfo">Sepet: 0₺</div>
+    <button onclick="checkout()">Satın Al</button>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h3>Lisans Sözleşmesi</h3>
+        <p>Seçilen lisans şartlarına göre kullanım yapılabilir. Yeniden satılamaz.</p>
+        <button onclick="closePopup()">Tamam</button>
+    </div>
+</div>
+
+<footer>
+© 2026 MIREX BEATS • All Rights Reserved
+</footer>
+
+<script>
+
+const beats = [
+"Dark Trap","Drill Energy","Emotional Piano","Rage Mode",
+"Detroit Bounce","UK Drill","Love Vibes","Freestyle Flow",
+"Club Anthem","Sad Guitar"
+];
+
+const prices = {"MP3":300,"WAV":600,"Exclusive":2500};
+
+let selectedLicenses = {};
+let soldBeats = {};
+let cart = [];
+let total = 0;
+
+const container = document.getElementById("beats");
+
+beats.forEach((beat,i)=>{
+container.innerHTML+=`
+<div class="beat-card" id="beat${i}">
+<h2>${beat}</h2>
+<img src="wave${i+1}.png" class="wave">
+<audio controls>
+<source src="beat${i+1}.mp3" type="audio/mpeg">
+</audio>
+
+<div class="licenses">
+<div class="license" onclick="selectLicense(this,${i},'MP3')">MP3<div class="price">300₺</div></div>
+<div class="license" onclick="selectLicense(this,${i},'WAV')">WAV<div class="price">600₺</div></div>
+<div class="license" onclick="selectLicense(this,${i},'Exclusive')">Exclusive<div class="price">2500₺</div></div>
+</div>
+
+<div class="add-btn">
+<button onclick="addToCart(${i})">Sepete Ekle</button>
+</div>
+</div>
+`;
+});
+
+function scrollToBeats(){
+window.scrollTo({top:window.innerHeight,behavior:"smooth"});
+}
+
+function selectLicense(el,index,type){
+if(soldBeats[index]) return;
+
+[...el.parentElement.children].forEach(c=>c.classList.remove("selected"));
+el.classList.add("selected");
+selectedLicenses[index]=type;
+document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+function addToCart(i){
+if(soldBeats[i]) return alert("Bu beat satıldı!");
+
+if(!selectedLicenses[i]) return alert("Lisans seç!");
+
+let license=selectedLicenses[i];
+let price=prices[license];
+
+cart.push(beats[i]+" - "+license);
+total+=price;
+
+if(license==="Exclusive"){
+soldBeats[i]=true;
+document.getElementById("beat"+i).innerHTML+="<div class='sold'>SOLD</div>";
+}
+
+document.getElementById("cartInfo").innerText="Sepet: "+total+"₺";
+}
+
+function checkout(){
+if(cart.length===0) return alert("Sepet boş!");
+
+let message="Merhaba, almak istiyorum:%0A%0A";
+cart.forEach(item=>message+=item+"%0A");
+message+="%0AToplam: "+total+"₺";
+
+window.open("https://wa.me/905000000000?text="+message);
+}
+
+</script>
+
+</body>
+</html>
